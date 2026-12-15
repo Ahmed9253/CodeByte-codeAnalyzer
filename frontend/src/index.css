@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-ui);
+    background: #1e1e1e;
+    color: #cccccc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  textarea,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Syntax highlighting tokens (editor overlay) */
+.code-highlight,
+.code-input {
+  tab-size: 2;
+  -moz-tab-size: 2;
+}
+
+.code-theme-dark .tok-plain { color: #d4d4d4; }
+.code-theme-dark .tok-keyword { color: #569cd6; }
+.code-theme-dark .tok-string { color: #ce9178; }
+.code-theme-dark .tok-number { color: #b5cea8; }
+.code-theme-dark .tok-comment { color: #6a9955; font-style: italic; }
+
+.code-theme-light .tok-plain { color: #1f1f1f; }
+.code-theme-light .tok-keyword { color: #0000ff; }
+.code-theme-light .tok-string { color: #a31515; }
+.code-theme-light .tok-number { color: #098658; }
+.code-theme-light .tok-comment { color: #008000; font-style: italic; }
+
+.code-highlight .tok-bracket { font-weight: 600; }
+
+/* Make selection visible over transparent textarea text */
+.code-input::selection {
+  background: rgba(38, 79, 120, 0.55);
+  color: transparent;
+}
+.code-theme-light + .code-input::selection {
+  background: rgba(173, 214, 255, 0.8);
+  color: transparent;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(121, 121, 121, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(121, 121, 121, 0.7);
+}
